@@ -215,9 +215,7 @@ class AirWritingApp:
 
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
 
-    # ------------------------------------------------------------------
     # UI Construction
-    # ------------------------------------------------------------------
     def _build_ui(self) -> None:
         # Header Bar
         header = tk.Frame(self.root, bg=BG_CARD, height=66, highlightthickness=1, highlightbackground=BORDER_COLOR)
@@ -229,7 +227,7 @@ class AirWritingApp:
 
         tk.Label(
             title_wrap,
-            text="AI-Based Real-Time Air Writing Recognition",
+            text="Real-Time Air Writing Recognition",
             font=("Helvetica", 17, "bold"),
             fg=TEXT_PRIMARY,
             bg=BG_CARD,
@@ -238,7 +236,7 @@ class AirWritingApp:
 
         tk.Label(
             title_wrap,
-            text="Computer Vision (MediaPipe + OpenCV)  •  Deep Learning CNN (TensorFlow / Keras)  •  Classes: A–Z, a–z, 0–9",
+            text="Computer Vision  •  Deep Learning CNN   •  Classes: A–Z, a–z, 0–9",
             font=("Helvetica", 10),
             fg=TEXT_MUTED,
             bg=BG_CARD,
