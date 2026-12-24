@@ -162,3 +162,59 @@ Input (28 × 28 × 1)
 - **"Model file not found" warning:** Run `python3 train_model.py` from the project root to generate `models/character_model.keras`.
 - **Multiple hands warning:** Keep only **one hand** visible in front of the camera so tracking stays locked cleanly.
 - **Low confidence prediction:** Write one large, bold character centered inside the canvas guide box, and adjust the **Thickness** slider if strokes appear too thin in the `28×28` CNN preview.
+
+---
+
+## Public Website Deployment (`streamlit_app.py`)
+
+This repository includes a responsive **Streamlit + `streamlit-webrtc`** web app (`streamlit_app.py`) that reuses the exact same `hand_tracking.py`, `air_canvas.py`, `preprocessing.py`, `prediction.py`, and trained `models/character_model.keras` (62 classes: `A–Z`, `a–z`, `0–9`).
+
+### Multi-Visitor Safety
+- The trained CNN is loaded **once** globally via `@st.cache_resource` (read-only inference).
+- Each visitor gets their **own isolated `AirCanvas` + `HandTracker` + lock** inside their WebRTC processor and their own `st.session_state` (`recognized_text`, `history`, settings).
+- Text-to-speech runs **client-side in the visitor's browser** (`window.speechSynthesis`).
+
+### 1. Test the Website Locally
+
+```bash
+cd /Users/riddhigarg/Desktop/Air_Writing_Recognition
+source .venv/bin/activate
+streamlit run streamlit_app.py
+```
+
+Open **http://localhost:8501** in your browser, click **START** in the webcam box, and allow camera access.
+
+### 2. Deploy Publicly on Streamlit Community Cloud
+
+Your repository is already pushed to:
+`https://github.com/Riddhi-garg/Air_Writing_Recognition`
+
+1. Go to [https://share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. Click **Create app** → **Yup, I have an app**.
+3. Select:
+   - **Repository:** `Riddhi-garg/Air_Writing_Recognition`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+4. Open **Advanced settings** → choose **Python 3.11**.
+5. Click **Deploy!** — Streamlit Cloud installs `packages.txt` + `requirements.txt`, starts your app over **HTTPS** (required for browser webcam access), and gives you a public URL like `https://<your-app-name>.streamlit.app`.
+
+### 3. WebRTC Networking (STUN / TURN)
+
+- Google public STUN servers (`stun.l.google.com:19302`) are configured by default and work on most home/office Wi-Fi networks.
+- If visitors on strict corporate/mobile networks experience a stuck **"CONNECTING..."** state, add a TURN relay (e.g., Metered / Twilio / coturn) in Streamlit Cloud → **App Settings → Secrets**:
+
+```toml
+TURN_URL = "turn:your-turn-server:3478"
+TURN_USERNAME = "your-username"
+TURN_CREDENTIAL = "your-credential"
+```
+
+### 4. Update the Live Website After Code Changes
+
+```bash
+git add .
+git commit -m "Describe your update"
+git push
+```
+
+Streamlit Community Cloud automatically detects every push to `main` and redeploys the live website.
