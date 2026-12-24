@@ -1,0 +1,8 @@
+Baseline vs Optimized 62-Class CNN Comparison
+====================================================
+Validation Accuracy :  77.11%  ->   77.56%  (+0.44 pp)
+Overall Test Acc    :  80.84%  ->   83.00%  (+2.16 pp)
+Balanced Macro Acc  :  77.05%  ->   77.09%  (+0.04 pp)
+Test Loss           : 0.4677   ->  0.4314   (-0.0363)
+Train Samples       : 109,028 -> 157,056
+Optimized Params    : 1,027,678

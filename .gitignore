@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# macOS metadata
+.DS_Store
+
+# Large raw EMNIST datasets (auto-downloaded by train_model.py)
+dataset/
+*.zip
+
+# Old baseline model backup (keep only the active trained model)
+models/character_model_baseline.keras
+
+# Temporary / editor files
+.vscode/
+.idea/
+*.log

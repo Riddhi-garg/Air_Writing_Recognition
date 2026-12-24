@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "best_val_accuracy": 0.7711191773414612,
+    "test_accuracy": 0.8084127902984619,
+    "balanced_test_accuracy": 0.7704931099928017,
+    "test_loss": 0.4677453637123108,
+    "train_samples": 109028,
+    "epochs_run": 12
+  },
+  "optimized": {
+    "best_val_accuracy": 0.7755521535873413,
+    "test_accuracy": 0.8300164341926575,
+    "balanced_test_accuracy": 0.7708581688125347,
+    "test_loss": 0.43142881989479065,
+    "train_samples": 157056,
+    "epochs_run": 14,
+    "total_params": 1027678
+  },
+  "delta": {
+    "val_accuracy_pp": 0.4432976245880127,
+    "test_accuracy_pp": 2.1603643894195557,
+    "balanced_accuracy_pp": 0.03650588197329219,
+    "test_loss_delta": -0.03631654381752014
+  }
+}
